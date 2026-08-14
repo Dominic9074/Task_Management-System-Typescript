@@ -15,3 +15,7 @@ export interface Repository<T> {
 
     delete(id: string): Promise<void>;
 }
+
+export interface UserRepository extends Repository<User>{
+    findByEmail(email:string):Promise<User|null>;
+}
