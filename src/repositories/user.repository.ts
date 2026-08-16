@@ -72,7 +72,6 @@ export class UserRepository
 
 
     // Find user by email
-    // This will be used by authentication later.
     async findByEmail(
         email: string
     ): Promise<User | null> {
