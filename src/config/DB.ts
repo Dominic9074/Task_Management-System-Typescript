@@ -1,9 +1,10 @@
 import mysql from 'mysql2/promise'
+import 'dotenv/config';
 
 export const pool = mysql.createPool({
-    host:'localhost',
-    user:'root',
-    password:'PROCESS.ENV.DB_PASSWORD',
+    host:process.env.DB_HOST,
+    user:process.env.DB_USER,
+    password:process.env.DB_PASSWORD,
     database:'Task_Management',
     waitForConnections:true,
     connectionLimit:10,
