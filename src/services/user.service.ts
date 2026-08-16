@@ -1,0 +1,37 @@
+
+import { User } from "../interface/user.interface";
+import { UserRepositoryInterface } from "../interface/repository.interface";
+import { promises } from "node:dns";
+
+
+export class UserService{
+    constructor(
+        private userRepository:UserRepositoryInterface
+    ){}
+
+    async createUser(user:Omit<User,'id'>):Promise<User>{
+        const existingUser= await this.userRepository.findByEmail(user.email);
+
+        if(existingUser){
+            throw new Error('email already exist');
+        }
+
+        return this.userRepository.create(user);
+    }
+
+    async getUserById(id:number):Promise<User>{
+        const user = await this.userRepository.findById(id);
+        if(!user){
+            throw new Error('user not found')
+        }
+        return user;
+    }
+
+    async getAllUsers(): Promise<User[]> {
+
+        return this.userRepository.findAll();
+    }
+
+}
+
+
