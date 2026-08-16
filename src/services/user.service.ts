@@ -1,7 +1,6 @@
 
 import { User } from "../interface/user.interface";
 import { UserRepositoryInterface } from "../interface/repository.interface";
-import { promises } from "node:dns";
 
 
 export class UserService{
@@ -30,6 +29,26 @@ export class UserService{
     async getAllUsers(): Promise<User[]> {
 
         return this.userRepository.findAll();
+    }
+
+    async updateUser(id:number,data:Partial<Omit<User,'id'>>):Promise<User>{
+        const user = await this.userRepository.update(id,data);
+
+        if(!user){
+            throw new Error ('user not Found')
+        }
+
+        return user;
+    }
+
+    async deleteUser(id:number):Promise<void>{
+        const user=await this.userRepository.findById(id)
+
+        if(!user){
+            throw new Error('user not found')
+        }
+        await this.userRepository.delete(id)
+
     }
 
 }
