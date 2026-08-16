@@ -1,117 +1,171 @@
 import { pool } from "../config/DB";
 import { UserRepositoryInterface } from "../interface/repository.interface";
 import { User } from "../interface/user.interface";
-import { UserResponse } from "../dto/user.dto";
 
 
+export class UserRepository
+    implements UserRepositoryInterface {
 
-export class UserRepository implements UserRepositoryInterface{
 
-    async create(user:Omit<User,'id'>):Promise<UserResponse>{
+    // Create a new user
+    async create(
+        user: Omit<User, "id">
+    ): Promise<User> {
 
-        try{
-            const [result]=await pool.execute('INSERT INTO users VALUES(?,?,?,?)',[user.name,user.email,user.password,user.role]);
+        const [result] = await pool.execute(
+            `
+            INSERT INTO users
+            (name, email, password, role)
+            VALUES (?, ?, ?, ?)
+            `,
+            [
+                user.name,
+                user.email,
+                user.password,
+                user.role
+            ]
+        );
 
-        return {success:true,message:'User created Successfully'}
-        }catch(err){
-            return {success:false,message:'User created Unsuccessful'} 
-        }
+        const insertId = (result as any).insertId;
 
+        return {
+            id: insertId,
+            ...user
+        };
     }
 
-    async findById(id: number): Promise<User | UserResponse> {
-        try{
-            const [result]=await pool.execute('SELECT * FROM users WHERE id=?',[id]);
-            const user =result as User[]
 
-            return user.length > 0 ? user[0]:{success:false,message:'user not found'};
-        }catch(err){
-            console.log(err)
-            return {success:false,message:''};
-        }
+    // Find user by ID
+    async findById(
+        id: number
+    ): Promise<User | null> {
+
+        const [result] = await pool.execute(
+            `
+            SELECT *
+            FROM users
+            WHERE id = ?
+            `,
+            [id]
+        );
+
+        const users = result as User[];
+
+        return users.length > 0
+            ? users[0]
+            : null;
     }
 
-    async findAll(): Promise<User[] |UserResponse> {
-        try{
-            const [result]= await pool.execute('SELECT * FROM users');
-            const users =result as User[]
-            return  users;
-        }catch(err){
-            console.log(err)
-            return {success:false,message:'users not found'}
-        }
+
+    // Find all users
+    async findAll(): Promise<User[]> {
+
+        const [result] = await pool.execute(
+            `
+            SELECT *
+            FROM users
+            `
+        );
+
+        return result as User[];
     }
 
-    async update(id: number, data: Partial<Omit<User, "id">>): Promise<User | UserResponse> {
-        try{
-             if (data.name !== undefined) {
-                await pool.execute(
-                    `UPDATE users
-                    SET name = ?
-                    WHERE id = ?`,
-                    [data.name, id]
-                );
-            }
 
-            if (data.email !== undefined) {
-                await pool.execute(
-                    `UPDATE users
-                    SET email = ?
-                    WHERE id = ?`,
-                    [data.email, id]
-                );
-            }
+    // Find user by email
+    // This will be used by authentication later.
+    async findByEmail(
+        email: string
+    ): Promise<User | null> {
 
-            if (data.password !== undefined) {
-                await pool.execute(
-                    `UPDATE users
-                    SET password = ?
-                    WHERE id = ?`,
-                    [data.password, id]
-                );
-            }
+        const [result] = await pool.execute(
+            `
+            SELECT *
+            FROM users
+            WHERE email = ?
+            `,
+            [email]
+        );
 
-            if (data.role !== undefined) {
-                await pool.execute(
-                    `UPDATE users
-                    SET role = ?
-                    WHERE id = ?`,
-                    [data.role, id]
-                );
-            }
+        const users = result as User[];
 
-            return this.findById(id);
-        }catch(error){
-            console.log(error);
-            return {success:false,message:'User Not updated'}
-        }
+        return users.length > 0
+            ? users[0]
+            : null;
     }
 
-    async findByEmail(email: string): Promise<User | UserResponse> {
-        try{
-            const [result]=await pool.execute(`
-            SELECT * FROM users
-            WHERE email=?
-            `,[email]);
 
-            const user = result as User[];
+    // Update user
+    async update(
+        id: number,
+        data: Partial<Omit<User, "id">>
+    ): Promise<User | null> {
 
-            return user[0];
-        }catch(err){
-            console.log(err);
-            return {success:false,message:'user not found'}
+
+        if (data.name !== undefined) {
+
+            await pool.execute(
+                `
+                UPDATE users
+                SET name = ?
+                WHERE id = ?
+                `,
+                [data.name, id]
+            );
         }
-            
+
+
+        if (data.email !== undefined) {
+
+            await pool.execute(
+                `
+                UPDATE users
+                SET email = ?
+                WHERE id = ?
+                `,
+                [data.email, id]
+            );
+        }
+
+
+        if (data.password !== undefined) {
+
+            await pool.execute(
+                `
+                UPDATE users
+                SET password = ?
+                WHERE id = ?
+                `,
+                [data.password, id]
+            );
+        }
+
+
+        if (data.role !== undefined) {
+
+            await pool.execute(
+                `
+                UPDATE users
+                SET role = ?
+                WHERE id = ?
+                `,
+                [data.role, id]
+            );
+        }
+
+
+        return this.findById(id);
     }
 
+
+    // Delete user
     async delete(id: number): Promise<void> {
 
         await pool.execute(
-            `DELETE FROM users
-             WHERE id = ?`,
+            `
+            DELETE FROM users
+            WHERE id = ?
+            `,
             [id]
         );
     }
-
 }
-

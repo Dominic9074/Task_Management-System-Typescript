@@ -1,23 +1,20 @@
-import { UserResponse } from "../dto/user.dto";
 import { User } from "./user.interface";
 
 export interface Repository<T> {
-    create(data: T): Promise<UserResponse>;
+    create(data: Omit<T, "id">): Promise<T>;
 
-    findById(id: number): Promise<T | UserResponse>;
+    findById(id: number): Promise<T | null>;
 
-    findAll(): Promise<T[]|UserResponse>;
+    findAll(): Promise<T[]>;
 
     update(
         id: number,
-        data: Partial<Omit<T,'id'>>
-    ): Promise<T | UserResponse>;
+        data: Partial<Omit<T, "id">>
+    ): Promise<T | null>;
 
     delete(id: number): Promise<void>;
 }
 
-export interface UserRepositoryInterface extends Repository<User>{
-    findByEmail(email:string):Promise<User|UserResponse>;
+export interface UserRepositoryInterface extends Repository<User> {
+    findByEmail(email: string): Promise<User | null>;
 }
-
-
