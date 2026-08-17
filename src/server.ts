@@ -1,12 +1,16 @@
-import { TaskRepository } from "./repositories/task.repository";
-import { UserRepository } from "./repositories/user.repository";
-import { TaskService } from "./services/task.service";
-import { UserService } from "./services/user.service";
+import  express  from "express";
+import UserRouter from './routes/user.route'
+import TaskRouter from './routes/task.route'
+ 
+const app = express();
 
+app.use(express.json());
 
-const userRepository = new UserRepository();
-const taskRepository = new TaskRepository();
+app.use('/user',UserRouter)
+app.use('/task',TaskRouter)
 
-const userService = new UserService(userRepository);
-const taskService = new TaskService(taskRepository);
+app.listen(3000,()=>{
+    console.log('server started running')
+})
+
 
