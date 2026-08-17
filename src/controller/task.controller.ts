@@ -2,7 +2,7 @@ import {Request,Response} from 'express'
 import { TaskService } from '../services/task.service'
 import { CreateTaskRequest,UpdateTaskRequest,TaskResponse } from '../dto/task.dto'
 
-export class taskController{
+export class TaskController{
     constructor(
         private taskService:TaskService
     ){};
