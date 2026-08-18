@@ -51,6 +51,25 @@ export class UserService{
 
     }
 
+    async login(email:string,password:string):Promise<Omit<User,'password'>>{
+        const user = await this.userRepository.findByEmail(email)
+        
+        if(!user){
+            throw new Error('user with this email not found')
+        }
+
+        if(user.password!==password){
+            throw new Error('password incorrect')
+        }
+
+        return{
+            id:user.id,
+            name:user.name,
+            email:user.name,
+            role:user.role
+        }
+    }
+
 }
 
 

@@ -28,4 +28,8 @@ router.delete('/:id',(req,res)=>{
     userController.deleteUser(req,res)
 })
 
+router.post('/login',(req,res)=>{
+    userController.login(req,res);
+})
+
 export default router;

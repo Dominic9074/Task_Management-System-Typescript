@@ -102,4 +102,24 @@ export class UserController {
             })
         }
     }
+
+    async login(req:Request,res:Response):Promise<void>{
+        try{
+            const {email,password}=req.body;
+
+            const user=await this.userService.login(email,password);
+
+            const response:UserResponse=user;
+
+            res.status(200).json({
+                success:true,
+                message:'user successfully signedIn'
+            })
+        }catch(err){
+            res.status(500).json({
+                success:false,
+                message:(err as Error).message
+            })
+        }
+    }
 }
