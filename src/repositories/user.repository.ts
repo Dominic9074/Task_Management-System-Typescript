@@ -1,6 +1,6 @@
 import { pool } from "../config/DB";
-import { UserRepositoryInterface } from "../interface/repository.interface";
-import { User } from "../interface/user.interface";
+import { UserRepositoryInterface } from "../interfaces/repository.interface";
+import { User } from "../interfaces/user.interface";
 
 
 export class UserRepository

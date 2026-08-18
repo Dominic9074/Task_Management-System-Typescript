@@ -1,4 +1,4 @@
-import { Task, TaskStatus } from "../interface/task.interface";
+import { Task, TaskStatus } from "../interfaces/task.interface";
 
 export interface CreateTaskRequest extends Omit<Task,'id'>{}
 

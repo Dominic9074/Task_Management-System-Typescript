@@ -1,6 +1,6 @@
 import { pool } from "../config/DB";
-import { Repository } from "../interface/repository.interface";
-import { Task } from "../interface/task.interface";
+import { Repository } from "../interfaces/repository.interface";
+import { Task } from "../interfaces/task.interface";
 
 export class TaskRepository implements Repository<Task> {
 

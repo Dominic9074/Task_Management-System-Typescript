@@ -6,7 +6,7 @@ const app = express();
 
 app.use(express.json());
 
-app.use('/user',UserRouter)
+app.use('/users',UserRouter)
 app.use('/task',TaskRouter)
 
 app.listen(3000,()=>{

@@ -1,4 +1,4 @@
-import { User } from "../interface/user.interface";
+import { User } from "../interfaces/user.interface";
 
 export type CreateUserRequest =Omit<User, "id">;
 
